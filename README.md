@@ -8,14 +8,14 @@ The dashboard explores historical readings from **three IoT devices**, filters t
 
 ## Run the dashboard
 
-Use Python 3.10–3.12. From this project's folder:
+Use Python 3.11 or 3.12. From this project's folder:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The compact data are included, so the dashboard opens without uploading the original dataset. It presents stored historical predictions; it does not connect to live sensors or retrain a model when a filter changes.
+The compact data are included, so the dashboard opens without uploading the original dataset. It has three tabs: **Sensor readings**, **Prediction evaluation**, and **Next-hour forecast**. The forecast button runs the saved model on the last complete historical input hour. It does not connect to live sensors or retrain the model.
 
 ## What the project does
 
@@ -24,7 +24,8 @@ The compact data are included, so the dashboard opens without uploading the orig
 - Predict the next hour's average temperature using device ID, current temperature and humidity, two temperature lags, and hour of day.
 - Train on the earlier period and evaluate on later timestamps without random shuffling.
 - Compare Random Forest predictions with a persistence baseline (next temperature equals current temperature).
-- Filter interactive plots and metrics by device and date, and export selected predictions.
+- Filter sensor trends by device and date, compare the 111 held-out predictions by device, and export readings or predictions.
+- Generate a historical next-hour forecast using the saved model. Sidebar date filters apply to Sensor readings; evaluation uses the full held-out period.
 
 ## Data and corrected results
 
@@ -81,8 +82,8 @@ The original file is consistent with Gary A. Stafford's [Environmental Sensor Te
 
 ## Team
 
-This is a collaborative IT351 project. The package combines the team's data preparation, visualization, training, evaluation, and dashboard work. Arin Alfalaj's contribution includes data preparation and model training. Credit all teammates in the project presentation and any social-media post.
+This is a collaborative IT351 project by **Arin Alfallaj, Alanoud Alsalman, Jumanah Alharbi, and Lubna Alrawaf** at Qassim University. The package combines the team's data preparation, visualization, training, evaluation, and dashboard work. Arin's contribution includes data preparation and model training.
 
 ## Validation
 
-The bundled model was run on all 111 corrected test records. Its predictions match the corresponding previously exported predictions. All-device, single-device, and empty-evaluation date ranges are checked during packaging. See `docs/VALIDATION.md` for the final execution checks.
+The bundled model was run on all 111 corrected test records. Its predictions match the corresponding previously exported predictions. The final supplied dashboard has been adapted to this repository’s data and model folders. Execution checks are recorded in the validation notes. See `docs/VALIDATION.md` for the final execution checks.
