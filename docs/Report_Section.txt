@@ -1,0 +1,5 @@
+5. Interactive Dashboard
+
+The dashboard uses Streamlit and Plotly to explore historical IoT sensor readings and Random Forest predictions. Users can select a device and UTC date range, view hourly temperature and humidity trends, compare actual and predicted next-hour temperatures, and export filtered predictions. Metrics update for the selected observations.
+
+The cleaned dataset contains 405,171 records from three devices, aggregated into 579 exploratory hourly observations from 12–20 July 2020. The final hour is incomplete and is retained only for exploratory display. Evaluation excludes its three targets, leaving 111 predictions, 37 per device, covering target hours from 18 July 11:00 UTC through 19 July 23:00 UTC. The unchanged model achieves MAE 0.238 °C and RMSE 0.354 °C; the persistence baseline achieves MAE 0.277 °C and RMSE 0.411 °C. The dashboard uses historical predictions without retraining or live sensor connections.
