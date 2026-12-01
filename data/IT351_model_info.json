@@ -1,0 +1,20 @@
+{
+  "prediction_goal": "Predict next-hour average temperature for each device",
+  "features": [
+    "device",
+    "temp",
+    "humidity",
+    "temp_lag_1h",
+    "temp_lag_2h",
+    "hour_utc"
+  ],
+  "target": "target_next_hour_temp",
+  "model": "RandomForestRegressor with OneHotEncoder",
+  "time_zone": "UTC",
+  "training_samples": 456,
+  "test_samples": 111,
+  "note": "Evaluation set excludes 3 target averages from final partial hour (2020-07-20 00:00 UTC, ending at 00:03:37). Training model unchanged; use the 111 complete-hour targets for MAE/RMSE.",
+  "test_samples_before_exclusion": 114,
+  "excluded_incomplete_test_targets": 3,
+  "excluded_target_hour_utc": "2020-07-20T00:00:00+00:00"
+}
